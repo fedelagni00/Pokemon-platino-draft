@@ -981,3 +981,51 @@ body.pick-side-red #bPicks .slot.active-slot .pick-pulse-overlay{
   50%{opacity:.40}
 }
 </style>
+
+<style id="ban-pulse-ultra-fluid">
+/* Curve campionata per un movimento continuo: niente easing che rallenta a metà */
+#aBans .ban-slot.active-slot,#bBans .ban-slot.active-slot{animation:ban-whiter-ultra-fluid 4s linear infinite!important}
+#aBans .ban-slot.active-slot .ban-pulse-overlay,#bBans .ban-slot.active-slot .ban-pulse-overlay{animation:ban-fill-ultra-fluid 4s linear infinite!important}
+@keyframes ban-whiter-ultra-fluid{0%{border-color:rgba(255,255,255,0.320);background:rgb(8,11,18);box-shadow:0 0 2.0px 0.0px rgba(255,255,255,0.020)}
+5%{border-color:rgba(255,255,255,0.336);background:rgb(8,12,19);box-shadow:0 0 2.3px 0.0px rgba(255,255,255,0.024)}
+10%{border-color:rgba(255,255,255,0.383);background:rgb(10,13,20);box-shadow:0 0 3.3px 0.2px rgba(255,255,255,0.037)}
+15%{border-color:rgba(255,255,255,0.456);background:rgb(12,15,23);box-shadow:0 0 4.9px 0.4px rgba(255,255,255,0.057)}
+20%{border-color:rgba(255,255,255,0.548);background:rgb(15,18,26);box-shadow:0 0 6.8px 0.7px rgba(255,255,255,0.082)}
+25%{border-color:rgba(255,255,255,0.650);background:rgb(18,22,29);box-shadow:0 0 9.0px 1.0px rgba(255,255,255,0.110)}
+30%{border-color:rgba(255,255,255,0.752);background:rgb(20,25,32);box-shadow:0 0 11.2px 1.3px rgba(255,255,255,0.138)}
+35%{border-color:rgba(255,255,255,0.844);background:rgb(23,28,35);box-shadow:0 0 13.1px 1.6px rgba(255,255,255,0.163)}
+40%{border-color:rgba(255,255,255,0.917);background:rgb(25,30,38);box-shadow:0 0 14.7px 1.8px rgba(255,255,255,0.183)}
+45%{border-color:rgba(255,255,255,0.964);background:rgb(27,31,39);box-shadow:0 0 15.7px 2.0px rgba(255,255,255,0.196)}
+50%{border-color:rgba(255,255,255,0.980);background:rgb(27,32,40);box-shadow:0 0 16.0px 2.0px rgba(255,255,255,0.200)}
+55%{border-color:rgba(255,255,255,0.964);background:rgb(27,31,39);box-shadow:0 0 15.7px 2.0px rgba(255,255,255,0.196)}
+60%{border-color:rgba(255,255,255,0.917);background:rgb(25,30,38);box-shadow:0 0 14.7px 1.8px rgba(255,255,255,0.183)}
+65%{border-color:rgba(255,255,255,0.844);background:rgb(23,28,35);box-shadow:0 0 13.1px 1.6px rgba(255,255,255,0.163)}
+70%{border-color:rgba(255,255,255,0.752);background:rgb(20,25,32);box-shadow:0 0 11.2px 1.3px rgba(255,255,255,0.138)}
+75%{border-color:rgba(255,255,255,0.650);background:rgb(18,22,29);box-shadow:0 0 9.0px 1.0px rgba(255,255,255,0.110)}
+80%{border-color:rgba(255,255,255,0.548);background:rgb(15,18,26);box-shadow:0 0 6.8px 0.7px rgba(255,255,255,0.082)}
+85%{border-color:rgba(255,255,255,0.456);background:rgb(12,15,23);box-shadow:0 0 4.9px 0.4px rgba(255,255,255,0.057)}
+90%{border-color:rgba(255,255,255,0.383);background:rgb(10,13,20);box-shadow:0 0 3.3px 0.2px rgba(255,255,255,0.037)}
+95%{border-color:rgba(255,255,255,0.336);background:rgb(8,12,19);box-shadow:0 0 2.3px 0.0px rgba(255,255,255,0.024)}
+100%{border-color:rgba(255,255,255,0.320);background:rgb(8,11,18);box-shadow:0 0 2.0px 0.0px rgba(255,255,255,0.020)}}
+@keyframes ban-fill-ultra-fluid{0%{opacity:0.040}
+5%{opacity:0.049}
+10%{opacity:0.074}
+15%{opacity:0.114}
+20%{opacity:0.164}
+25%{opacity:0.220}
+30%{opacity:0.276}
+35%{opacity:0.326}
+40%{opacity:0.366}
+45%{opacity:0.391}
+50%{opacity:0.400}
+55%{opacity:0.391}
+60%{opacity:0.366}
+65%{opacity:0.326}
+70%{opacity:0.276}
+75%{opacity:0.220}
+80%{opacity:0.164}
+85%{opacity:0.114}
+90%{opacity:0.074}
+95%{opacity:0.049}
+100%{opacity:0.040}}
+</style>
