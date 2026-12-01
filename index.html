@@ -1029,3 +1029,22 @@ body.pick-side-red #bPicks .slot.active-slot .pick-pulse-overlay{
 95%{opacity:0.049}
 100%{opacity:0.040}}
 </style>
+
+<style id="ban-pulse-no-hiccup">
+/* Rimuove la curva a segmenti: animazione nativa smooth ease-in-out */
+#aBans .ban-slot.active-slot,#bBans .ban-slot.active-slot{
+ animation:ban-no-hiccup-frame 4s ease-in-out infinite!important;
+ border:2px solid rgba(255,255,255,.32)!important;background:#080b12!important;
+ box-shadow:none!important;transition:none!important
+}
+#aBans .ban-slot.active-slot .ban-pulse-overlay,#bBans .ban-slot.active-slot .ban-pulse-overlay{
+ animation:ban-no-hiccup-fill 4s ease-in-out infinite!important;opacity:.04!important
+}
+@keyframes ban-no-hiccup-frame{
+ 0%,100%{border-color:rgba(255,255,255,.32);background:#080b12;box-shadow:0 0 2px rgba(255,255,255,.02)}
+ 25%{border-color:rgba(255,255,255,.55);background:#0d1118;box-shadow:0 0 5px 1px rgba(255,255,255,.06)}
+ 50%{border-color:rgba(255,255,255,.98);background:#1b2028;box-shadow:0 0 16px 2px rgba(255,255,255,.20)}
+ 75%{border-color:rgba(255,255,255,.55);background:#0d1118;box-shadow:0 0 5px 1px rgba(255,255,255,.06)}
+}
+@keyframes ban-no-hiccup-fill{0%,100%{opacity:.04}25%{opacity:.14}50%{opacity:.40}75%{opacity:.14}}
+</style>
