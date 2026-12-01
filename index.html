@@ -960,3 +960,24 @@ body.pick-side-red #bPicks .slot.active-slot .pick-pulse-overlay{
 .connection-panel[hidden]{display:none!important}
 .connection-panel:not([hidden]){display:block!important}
 </style>
+
+<style id="ban-pulse-whiter-smoother-final">
+/* Ban: picco più bianco, rientro graduale e ciclo morbido su desktop e mobile */
+#aBans .ban-slot.active-slot,#bBans .ban-slot.active-slot{
+  animation:ban-whiter-smooth-return 3.4s ease-in-out infinite!important;
+  border:2px solid rgba(255,255,255,.38)!important;background:#080b12!important;
+  box-shadow:none!important;transition:none!important
+}
+#aBans .ban-slot.active-slot .ban-pulse-overlay,#bBans .ban-slot.active-slot .ban-pulse-overlay{
+  animation:ban-fill-whiter-smooth-return 3.4s ease-in-out infinite!important;
+  opacity:.06!important
+}
+@keyframes ban-whiter-smooth-return{
+  0%,100%{border-color:rgba(255,255,255,.32);background:#080b12;box-shadow:0 0 2px rgba(255,255,255,.02)}
+  50%{border-color:rgba(255,255,255,.98);background:#1b2028;box-shadow:0 0 16px 2px rgba(255,255,255,.20)}
+}
+@keyframes ban-fill-whiter-smooth-return{
+  0%,100%{opacity:.04}
+  50%{opacity:.40}
+}
+</style>
