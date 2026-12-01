@@ -1137,3 +1137,11 @@ body.pick-side-red #bPicks .slot.active-slot .pick-pulse-overlay{
 100.00%{opacity:0.035}}
 @media(prefers-reduced-motion:reduce){#aBans .ban-slot.active-slot,#bBans .ban-slot.active-slot{animation-duration:8s!important}#aBans .ban-slot.active-slot .ban-pulse-overlay,#bBans .ban-slot.active-slot .ban-pulse-overlay{animation-duration:8s!important}}
 </style>
+
+<style id="ban-pulse-restore-visible">
+/* Ripristino ban: animazione semplice e visibile, senza keyframe segmentati */
+#aBans .ban-slot.active-slot,#bBans .ban-slot.active-slot{animation:ban-visible-restored 2.8s ease-in-out infinite!important;border:2px solid rgba(255,255,255,.35)!important;background:#080b12!important;box-shadow:none!important;transition:none!important}
+#aBans .ban-slot.active-slot .ban-pulse-overlay,#bBans .ban-slot.active-slot .ban-pulse-overlay{animation:ban-fill-restored 2.8s ease-in-out infinite!important;opacity:.05!important}
+@keyframes ban-visible-restored{0%,100%{border-color:rgba(255,255,255,.35);background:#080b12;box-shadow:0 0 2px rgba(255,255,255,.03)}50%{border-color:#fff;background:#252b34;box-shadow:0 0 20px 4px rgba(255,255,255,.28)}}
+@keyframes ban-fill-restored{0%,100%{opacity:.05}50%{opacity:.48}}
+</style>
