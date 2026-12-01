@@ -1048,3 +1048,92 @@ body.pick-side-red #bPicks .slot.active-slot .pick-pulse-overlay{
 }
 @keyframes ban-no-hiccup-fill{0%,100%{opacity:.04}25%{opacity:.14}50%{opacity:.40}75%{opacity:.14}}
 </style>
+
+<style id="ban-pulse-single-smooth-override">
+/* Ban attivo: un solo ciclo, progressione sinusoidale campionata, lineare tra punti, per eliminare i singhiozzi. */
+#aBans .ban-slot.active-slot,#bBans .ban-slot.active-slot{animation:ban-sine-smooth 4.8s linear infinite!important;border:2px solid rgba(255,255,255,.34)!important;background:#080b12!important;box-shadow:none!important;transition:none!important;will-change:background,border-color,box-shadow}
+#aBans .ban-slot.active-slot .ban-pulse-overlay,#bBans .ban-slot.active-slot .ban-pulse-overlay{animation:ban-sine-fill 4.8s linear infinite!important;opacity:.035!important;will-change:opacity}
+@keyframes ban-sine-smooth{0.00%{border-color:rgba(255,255,255,0.340);background:rgb(8,11,16);box-shadow:0 0 1.0px 0.3px rgba(255,255,255,0.020)}
+2.50%{border-color:rgba(255,255,255,0.344);background:rgb(8,11,16);box-shadow:0 0 1.1px 0.3px rgba(255,255,255,0.021)}
+5.00%{border-color:rgba(255,255,255,0.355);background:rgb(8,11,16);box-shadow:0 0 1.4px 0.3px rgba(255,255,255,0.024)}
+7.50%{border-color:rgba(255,255,255,0.374);background:rgb(9,12,17);box-shadow:0 0 1.8px 0.4px rgba(255,255,255,0.029)}
+10.00%{border-color:rgba(255,255,255,0.399);background:rgb(10,13,18);box-shadow:0 0 2.4px 0.5px rgba(255,255,255,0.036)}
+12.50%{border-color:rgba(255,255,255,0.431);background:rgb(11,14,19);box-shadow:0 0 3.2px 0.5px rgba(255,255,255,0.045)}
+15.00%{border-color:rgba(255,255,255,0.468);background:rgb(12,15,20);box-shadow:0 0 4.1px 0.6px rgba(255,255,255,0.055)}
+17.50%{border-color:rgba(255,255,255,0.509);background:rgb(13,16,21);box-shadow:0 0 5.1px 0.7px rgba(255,255,255,0.066)}
+20.00%{border-color:rgba(255,255,255,0.554);background:rgb(15,18,23);box-shadow:0 0 6.2px 0.9px rgba(255,255,255,0.079)}
+22.50%{border-color:rgba(255,255,255,0.602);background:rgb(16,19,24);box-shadow:0 0 7.3px 1.0px rgba(255,255,255,0.092)}
+25.00%{border-color:rgba(255,255,255,0.650);background:rgb(18,21,26);box-shadow:0 0 8.5px 1.1px rgba(255,255,255,0.105)}
+27.50%{border-color:rgba(255,255,255,0.698);background:rgb(20,23,28);box-shadow:0 0 9.7px 1.2px rgba(255,255,255,0.118)}
+30.00%{border-color:rgba(255,255,255,0.746);background:rgb(21,24,29);box-shadow:0 0 10.8px 1.3px rgba(255,255,255,0.131)}
+32.50%{border-color:rgba(255,255,255,0.791);background:rgb(23,26,31);box-shadow:0 0 11.9px 1.5px rgba(255,255,255,0.144)}
+35.00%{border-color:rgba(255,255,255,0.832);background:rgb(24,27,32);box-shadow:0 0 12.9px 1.6px rgba(255,255,255,0.155)}
+37.50%{border-color:rgba(255,255,255,0.869);background:rgb(25,28,33);box-shadow:0 0 13.8px 1.7px rgba(255,255,255,0.165)}
+40.00%{border-color:rgba(255,255,255,0.901);background:rgb(26,29,34);box-shadow:0 0 14.6px 1.7px rgba(255,255,255,0.174)}
+42.50%{border-color:rgba(255,255,255,0.926);background:rgb(27,30,35);box-shadow:0 0 15.2px 1.8px rgba(255,255,255,0.181)}
+45.00%{border-color:rgba(255,255,255,0.945);background:rgb(28,31,36);box-shadow:0 0 15.6px 1.9px rgba(255,255,255,0.186)}
+47.50%{border-color:rgba(255,255,255,0.956);background:rgb(28,31,36);box-shadow:0 0 15.9px 1.9px rgba(255,255,255,0.189)}
+50.00%{border-color:rgba(255,255,255,0.960);background:rgb(28,31,36);box-shadow:0 0 16.0px 1.9px rgba(255,255,255,0.190)}
+52.50%{border-color:rgba(255,255,255,0.956);background:rgb(28,31,36);box-shadow:0 0 15.9px 1.9px rgba(255,255,255,0.189)}
+55.00%{border-color:rgba(255,255,255,0.945);background:rgb(28,31,36);box-shadow:0 0 15.6px 1.9px rgba(255,255,255,0.186)}
+57.50%{border-color:rgba(255,255,255,0.926);background:rgb(27,30,35);box-shadow:0 0 15.2px 1.8px rgba(255,255,255,0.181)}
+60.00%{border-color:rgba(255,255,255,0.901);background:rgb(26,29,34);box-shadow:0 0 14.6px 1.7px rgba(255,255,255,0.174)}
+62.50%{border-color:rgba(255,255,255,0.869);background:rgb(25,28,33);box-shadow:0 0 13.8px 1.7px rgba(255,255,255,0.165)}
+65.00%{border-color:rgba(255,255,255,0.832);background:rgb(24,27,32);box-shadow:0 0 12.9px 1.6px rgba(255,255,255,0.155)}
+67.50%{border-color:rgba(255,255,255,0.791);background:rgb(23,26,31);box-shadow:0 0 11.9px 1.5px rgba(255,255,255,0.144)}
+70.00%{border-color:rgba(255,255,255,0.746);background:rgb(21,24,29);box-shadow:0 0 10.8px 1.3px rgba(255,255,255,0.131)}
+72.50%{border-color:rgba(255,255,255,0.698);background:rgb(20,23,28);box-shadow:0 0 9.7px 1.2px rgba(255,255,255,0.118)}
+75.00%{border-color:rgba(255,255,255,0.650);background:rgb(18,21,26);box-shadow:0 0 8.5px 1.1px rgba(255,255,255,0.105)}
+77.50%{border-color:rgba(255,255,255,0.602);background:rgb(16,19,24);box-shadow:0 0 7.3px 1.0px rgba(255,255,255,0.092)}
+80.00%{border-color:rgba(255,255,255,0.554);background:rgb(15,18,23);box-shadow:0 0 6.2px 0.9px rgba(255,255,255,0.079)}
+82.50%{border-color:rgba(255,255,255,0.509);background:rgb(13,16,21);box-shadow:0 0 5.1px 0.7px rgba(255,255,255,0.066)}
+85.00%{border-color:rgba(255,255,255,0.468);background:rgb(12,15,20);box-shadow:0 0 4.1px 0.6px rgba(255,255,255,0.055)}
+87.50%{border-color:rgba(255,255,255,0.431);background:rgb(11,14,19);box-shadow:0 0 3.2px 0.5px rgba(255,255,255,0.045)}
+90.00%{border-color:rgba(255,255,255,0.399);background:rgb(10,13,18);box-shadow:0 0 2.4px 0.5px rgba(255,255,255,0.036)}
+92.50%{border-color:rgba(255,255,255,0.374);background:rgb(9,12,17);box-shadow:0 0 1.8px 0.4px rgba(255,255,255,0.029)}
+95.00%{border-color:rgba(255,255,255,0.355);background:rgb(8,11,16);box-shadow:0 0 1.4px 0.3px rgba(255,255,255,0.024)}
+97.50%{border-color:rgba(255,255,255,0.344);background:rgb(8,11,16);box-shadow:0 0 1.1px 0.3px rgba(255,255,255,0.021)}
+100.00%{border-color:rgba(255,255,255,0.340);background:rgb(8,11,16);box-shadow:0 0 1.0px 0.3px rgba(255,255,255,0.020)}}
+@keyframes ban-sine-fill{0.00%{opacity:0.035}
+2.50%{opacity:0.037}
+5.00%{opacity:0.043}
+7.50%{opacity:0.054}
+10.00%{opacity:0.067}
+12.50%{opacity:0.085}
+15.00%{opacity:0.105}
+17.50%{opacity:0.128}
+20.00%{opacity:0.152}
+22.50%{opacity:0.178}
+25.00%{opacity:0.205}
+27.50%{opacity:0.232}
+30.00%{opacity:0.258}
+32.50%{opacity:0.282}
+35.00%{opacity:0.305}
+37.50%{opacity:0.325}
+40.00%{opacity:0.343}
+42.50%{opacity:0.356}
+45.00%{opacity:0.367}
+47.50%{opacity:0.373}
+50.00%{opacity:0.375}
+52.50%{opacity:0.373}
+55.00%{opacity:0.367}
+57.50%{opacity:0.356}
+60.00%{opacity:0.343}
+62.50%{opacity:0.325}
+65.00%{opacity:0.305}
+67.50%{opacity:0.282}
+70.00%{opacity:0.258}
+72.50%{opacity:0.232}
+75.00%{opacity:0.205}
+77.50%{opacity:0.178}
+80.00%{opacity:0.152}
+82.50%{opacity:0.128}
+85.00%{opacity:0.105}
+87.50%{opacity:0.085}
+90.00%{opacity:0.067}
+92.50%{opacity:0.054}
+95.00%{opacity:0.043}
+97.50%{opacity:0.037}
+100.00%{opacity:0.035}}
+@media(prefers-reduced-motion:reduce){#aBans .ban-slot.active-slot,#bBans .ban-slot.active-slot{animation-duration:8s!important}#aBans .ban-slot.active-slot .ban-pulse-overlay,#bBans .ban-slot.active-slot .ban-pulse-overlay{animation-duration:8s!important}}
+</style>
