@@ -880,7 +880,7 @@ body.pick-side-red #bPicks .slot.active-slot .pick-pulse-overlay{
 #aBans .ban-slot.active-slot,#bBans .ban-slot.active-slot{
  position:relative!important;isolation:isolate!important;overflow:hidden!important;
  animation:ban-final-frame 5s ease-in-out infinite!important;
- border:2px solid rgba(255,255,255,.28)!important;background:#080b12!important;
+ border:2px solid #fff!important;background:#080b12!important;
  box-shadow:0 0 2px rgba(255,255,255,.02)!important;color:#f3f6ff!important;
  transition:none!important;will-change:background-color,border-color,box-shadow
 }
@@ -891,7 +891,7 @@ body.pick-side-red #bPicks .slot.active-slot .pick-pulse-overlay{
 }
 #aBans .ban-slot.active-slot>*:not(.ban-pulse-overlay),#bBans .ban-slot.active-slot>*:not(.ban-pulse-overlay){position:relative!important;z-index:1!important}
 @keyframes ban-final-frame{
- 0%,100%{background-color:#080b12;border-color:rgba(255,255,255,.28);box-shadow:0 0 2px rgba(255,255,255,.02)}
+ 0%,100%{background-color:#080b12;border-color:#fff;box-shadow:0 0 2px rgba(255,255,255,.02)}
  50%{background-color:#252b34;border-color:rgba(255,255,255,.82);box-shadow:0 0 12px 2px rgba(255,255,255,.16)}
 }
 @keyframes ban-final-fill{0%,100%{opacity:.025}50%{opacity:.36}}
