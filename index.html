@@ -575,16 +575,7 @@ body.pick-side-red .slot.active-slot, body.pick-side-red .slot.active-slot.pick-
 
 
 
-<style id="mobile-ban-pulse-whiter">
-/* Mobile: pulse slightly whiter, same 2.8-second rhythm and smooth easing */
-@media(max-width:550px){
- .ban-slot.active-slot{animation:mobile-soft-white-ban-box 2.8s ease-in-out infinite!important}
-}
-@keyframes mobile-soft-white-ban-box{
-  0%,100%{border-color:rgba(255,255,255,.30);background:#080b12;box-shadow:0 0 0 0 rgba(255,255,255,0)}
-  50%{border-color:rgba(255,255,255,.80);background:#151a22;box-shadow:0 0 12px 2px rgba(255,255,255,.16)}
-}
-</style>
+
 </head>
 <body><main class="wrap">
 <header><h1>Draft Pokémon</h1><div class="top"><span class="pill">Pokémon Platino</span><span class="pill">Roster di Sinnoh prima della Lega</span><span class="pill">6 Pokémon per squadra · 6 ban per squadra</span></div></header><div class="player-name-badge" id="playerNameBadge" hidden aria-live="polite"></div><section class="guest-wait-banner" id="guestWaitBanner" hidden role="status" aria-live="polite"><span>IN ATTESA DEL LANCIO</span><strong>IL GIOCATORE COLLEGATO<br>LANCERÀ LA MONETA</strong></section><section class="player-name-panel" id="playerNamePanel" hidden><h2>Nome giocatore</h2><p>Il nome apparirà nella draft accanto al tuo side.</p><div class="player-name-row"><input id="playerNameInput" type="text" maxlength="20" placeholder="Scrivi il tuo nome" autocomplete="nickname" aria-label="Il tuo nome"><button type="button" class="action primary" id="savePlayerName">CONFERMA</button></div><p id="playerNameFeedback" aria-live="polite"></p></section><section class="connection-panel"><div class="connection-row"><button class="action primary" id="createRoom">Crea stanza</button><input id="roomInput" type="text" maxlength="6" placeholder="Inserisci il codice nell'altro dispositivo" aria-label="Inserisci il codice nell’altro dispositivo" autocomplete="off"><button class="action" id="joinRoom">Entra</button></div><div class="room-code" id="roomCodeBox" hidden>Codice da condividere<strong id="roomCode">------</strong><button class="action" id="copyRoom" style="margin-top:8px">Copia codice</button></div><div class="connection-status" id="connectionStatus"></div></section><section class="timer-settings"><label class="timer-option"><input id="timerToggle" type="checkbox"> Attiva il timer di 30 secondi per ogni turno</label><div class="timer-readout" id="turnTimer" hidden></div></section><div id="sideAssignedOverlay" hidden aria-live="assertive"><div class="side-assigned-card"><strong id="sideAssignedText"></strong></div></div><section class="ready-panel" id="readyPanel" hidden><p id="coinStatus">Sorteggio del lato</p><button class="ready-button" id="coinStart">TESTA O CROCE</button><div class="side-choice" id="sideChoice" hidden><button type="button" id="pickBlue" class="side-button blue-side">BLUE SIDE</button><button type="button" id="pickRed" class="side-button red-side">RED SIDE</button></div><p id="readyStatus" hidden></p><button class="ready-button" id="readyButton" hidden>PRONTO</button></section>
@@ -790,8 +781,7 @@ body.pick-side-red #aPicks .slot.active-slot,body.pick-side-red #bPicks .slot.ac
 <style id="desktop-turn-pulse-unified">
 /* PC: un solo lampeggio dell’intero riquadro attivo, senza effetti sovrapposti */
 @media(min-width:601px){
-  #aPicks .slot.active-slot,#bPicks .slot.active-slot,
-  #aBans .ban-slot.active-slot,#bBans .ban-slot.active-slot{
+  #aPicks .slot.active-slot,#bPicks .slot.active-slot{
     position:relative!important;isolation:isolate!important;overflow:hidden!important;
     animation:none!important;transition:none!important
   }
@@ -813,10 +803,7 @@ body.pick-side-red #aPicks .slot.active-slot,body.pick-side-red #bPicks .slot.ac
   }
   body.pick-side-blue #aPicks .slot.active-slot .pick-pulse-overlay,body.pick-side-blue #bPicks .slot.active-slot .pick-pulse-overlay{background:rgba(100,169,255,.30)!important}
   body.pick-side-red #aPicks .slot.active-slot .pick-pulse-overlay,body.pick-side-red #bPicks .slot.active-slot .pick-pulse-overlay{background:rgba(255,114,124,.30)!important}
-  #aBans .ban-slot.active-slot,#bBans .ban-slot.active-slot{
-    border:2px solid rgba(255,255,255,.40)!important;background:#080b12!important;color:#fff!important;
-    animation:pc-white-ban-pulse 1.55s ease-in-out infinite!important
-  }
+  
 }
 @keyframes pc-pick-overlay{0%,100%{opacity:0}50%{opacity:.24}}
 @keyframes pc-blue-frame-pulse{
