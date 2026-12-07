@@ -896,3 +896,8 @@ body.pick-side-red #bPicks .slot.active-slot .pick-pulse-overlay{
 }
 @keyframes ban-final-fill{0%,100%{opacity:.025}50%{opacity:.48}}
 </style>
+
+<style id="hide-connected-room-creation-panel">
+/* Rispetta l'attributo hidden anche se una regola precedente forza il pannello visibile */
+.connection-panel[hidden]{display:none!important}
+</style>
