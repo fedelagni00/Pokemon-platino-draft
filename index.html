@@ -884,6 +884,73 @@ body.pick-side-red #bPicks .slot.active-slot .pick-pulse-overlay{
 /* ===== hide-connected-room-creation-panel ===== */
 /* Rispetta l'attributo hidden anche se una regola precedente forza il pannello visibile */
 .connection-panel[hidden]{display:none!important}
+
+/* Ripristino garantito del riempimento pulsante nel pick attivo */
+#aPicks .slot.active-slot,#bPicks .slot.active-slot{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important
+}
+#aPicks .slot.active-slot .pick-pulse-overlay,
+#bPicks .slot.active-slot .pick-pulse-overlay{
+  display:block!important;position:absolute!important;inset:0!important;z-index:0!important;
+  border-radius:inherit!important;pointer-events:none!important;will-change:opacity;
+  opacity:.22!important;animation:pick-active-fill-neutral 1.8s ease-in-out infinite!important
+}
+#aPicks .slot.active-slot>:not(.pick-pulse-overlay),
+#bPicks .slot.active-slot>:not(.pick-pulse-overlay){position:relative!important;z-index:1!important}
+body.pick-side-blue #aPicks .slot.active-slot,body.pick-side-blue #bPicks .slot.active-slot{
+  border:2px solid rgba(100,169,255,.82)!important;background:rgba(65,145,255,.14)!important
+}
+body.pick-side-blue #aPicks .slot.active-slot .pick-pulse-overlay,
+body.pick-side-blue #bPicks .slot.active-slot .pick-pulse-overlay{
+  background:rgba(65,145,255,.82)!important;animation:pick-active-fill-blue 1.8s ease-in-out infinite!important
+}
+body.pick-side-red #aPicks .slot.active-slot,body.pick-side-red #bPicks .slot.active-slot{
+  border:2px solid rgba(255,91,108,.82)!important;background:rgba(255,65,82,.14)!important
+}
+body.pick-side-red #aPicks .slot.active-slot .pick-pulse-overlay,
+body.pick-side-red #bPicks .slot.active-slot .pick-pulse-overlay{
+  background:rgba(255,65,82,.82)!important;animation:pick-active-fill-red 1.8s ease-in-out infinite!important
+}
+@keyframes pick-active-fill-neutral{0%,100%{opacity:.22}50%{opacity:.58}}
+@keyframes pick-active-fill-blue{0%,100%{opacity:.22}50%{opacity:.58}}
+@keyframes pick-active-fill-red{0%,100%{opacity:.22}50%{opacity:.58}}
+
+/* Spazio stabile per anteprima e pulsante di conferma */
+.slot.pick-preview{
+  box-sizing:border-box!important;width:100%!important;height:auto!important;
+  min-height:clamp(230px,30vw,300px)!important;padding:14px!important;gap:9px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;overflow:visible!important
+}
+.slot.pick-preview>.mon-mark{
+  flex:0 0 auto!important;width:clamp(64px,12vw,100px)!important;
+  height:clamp(64px,12vw,100px)!important;max-width:100%!important
+}
+.slot.pick-preview>.mon-mark img,.slot.pick-preview>.mon-mark canvas{
+  width:100%!important;height:100%!important;object-fit:contain!important
+}
+.slot.pick-preview>.slot-preview-name,.slot.pick-preview>.pick-pending-label{
+  transform:none!important;flex:0 0 auto!important;line-height:1.2!important
+}
+.slot.pick-preview>.pick-slot-actions{
+  box-sizing:border-box!important;flex:0 0 auto!important;width:100%!important;
+  min-width:0!important;margin-top:auto!important;padding-top:4px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex-wrap:wrap!important;gap:8px!important
+}
+.slot.pick-preview .pick-slot-actions button{
+  box-sizing:border-box!important;flex:1 1 140px!important;min-width:0!important;
+  min-height:44px!important;height:auto!important;padding:9px 12px!important;
+  white-space:normal!important;line-height:1.2!important
+}
+@media(max-width:600px){
+  .slot.pick-preview{min-height:238px!important;padding:12px!important;gap:7px!important}
+  .slot.pick-preview>.mon-mark{width:68px!important;height:68px!important}
+  .slot.pick-preview>.pick-slot-actions{
+    width:min(100%,280px)!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:6px!important
+  }
+  .slot.pick-preview .pick-slot-actions button{width:100%!important;flex:none!important;min-height:42px!important}
+}
 </style>
 </head>
 <body><main class="wrap">
