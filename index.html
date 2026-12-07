@@ -4,78 +4,6 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Draft Pokémon — Platino</title>
 
-/* Conferma del pick fuori dalla casella del Pokémon */
-#aPickActions[hidden],#bPickActions[hidden]{display:none!important}
-.pick-confirm-actions:not([hidden]){
-  box-sizing:border-box;width:100%;margin:10px 0 14px;padding:10px;
-  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;
-  border-radius:12px
-}
-.team[data-side="blue"] .pick-confirm-actions:not([hidden]){border:1px solid #64a9ff88;background:rgba(65,145,255,.09)}
-.team[data-side="red"] .pick-confirm-actions:not([hidden]){border:1px solid #ff5b6c88;background:rgba(255,65,82,.09)}
-.pick-confirm-actions button{
-  box-sizing:border-box;flex:1 1 150px;min-width:0;min-height:44px;height:auto;
-  padding:9px 14px;border-radius:8px;font:900 clamp(12px,1.3vw,15px)/1.2 system-ui,sans-serif;
-  white-space:normal;cursor:pointer
-}
-.pick-confirm-actions .pick-confirm{color:#171b27;background:linear-gradient(135deg,#ffe58b,#f5b94f);border:1px solid #fff0b3;box-shadow:0 0 12px #ffd36e66}
-.pick-confirm-actions .pick-cancel{color:#f3f6ff;background:#26344c;border:1px solid #8a9ab5}
-.slot.pick-preview{min-height:clamp(210px,24vw,280px)!important;padding:12px!important;gap:8px!important}
-.slot.pick-preview>.mon-mark{width:clamp(110px,18vw,170px)!important;height:clamp(110px,18vw,170px)!important;max-width:100%!important}
-.slot.pick-preview>.slot-preview-name{margin:0!important;transform:none!important}
-.slot.pick-preview>.pick-pending-label{margin:0!important;transform:none!important}
-@media(max-width:600px){
-  .pick-confirm-actions:not([hidden]){padding:8px;margin:8px 0 12px;gap:6px}
-  .pick-confirm-actions button{width:100%;flex:1 1 100%;min-height:42px}
-  .slot.pick-preview{min-height:210px!important;padding:10px!important}
-  .slot.pick-preview>.mon-mark{width:clamp(92px,25vw,138px)!important;height:clamp(92px,25vw,138px)!important}
-}
-</style>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <style id="app-styles">
 /* ===== stile-base ===== */
 :root{color-scheme:dark;--bg:#0b1020;--panel:#151d32;--panel2:#1d2942;--line:#2b3856;--text:#f3f6ff;--muted:#a7b4d0;--blue:#64a9ff;--red:#ff727c;--gold:#ffd36e;--green:#77dfb0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#223254 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:1180px;margin:auto;padding:28px 22px 52px}header{text-align:center;margin-bottom:22px}h1{font-size:clamp(27px,5vw,42px);letter-spacing:.02em;margin:0 0 5px}.sub{color:var(--muted);margin:0}.top{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0}.pill{border:1px solid var(--line);background:#10182a;padding:7px 13px;border-radius:99px;color:var(--muted);font-size:13px}.status{margin:0 auto 18px;max-width:760px;text-align:center;border:1px solid var(--line);background:var(--panel);padding:13px 18px;border-radius:14px}.status strong{color:var(--gold)}.score{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:15px}.team{background:linear-gradient(150deg,#17233a,#11192b);border:1px solid var(--line);border-radius:16px;padding:16px}.team h2{display:flex;justify-content:space-between;align-items:center;font-size:17px;margin:0 0 13px}.team.a h2{color:var(--blue)}.team.b h2{color:var(--red)}.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.slot{min-height:56px;border-radius:10px;background:#0d1423;border:1px dashed #35415d;display:flex;align-items:center;gap:8px;padding:7px 9px;color:#73809d;font-size:13px}.slot.filled{border-style:solid;border-color:#3c5074;color:var(--text);background:#1b2940}.mon-mark{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;overflow:hidden;border-radius:7px}.mon-mark.banned::before{content:"";position:absolute;z-index:2;width:145%;height:3px;left:-22%;top:48%;background:linear-gradient(90deg,transparent,#ff5867 15%,#ff5867 85%,transparent);transform:rotate(-48deg);box-shadow:0 0 3px #111}.slot .mon-mark{width:54px;height:54px}.slot .mon-mark img{width:50px;height:50px;object-fit:contain}.team[data-side="blue"] .slot.filled .mon-mark img{transform:scaleX(-1)}.team[data-side="red"] .slot.filled .mon-mark img{transform:none}.ban .mon-mark{width:42px;height:42px}.ban .mon-mark img{width:38px;height:38px;object-fit:contain;filter:grayscale(1);opacity:.7}.slot small{color:var(--muted);display:block}.bans{display:flex;gap:7px;flex-wrap:wrap;min-height:34px}.ban{display:flex;align-items:center;gap:5px;background:#301b2a;border:1px solid #62303d;border-radius:9px;padding:3px 8px 3px 4px;font-size:12px}.ban-slot{display:inline-flex;align-items:center;justify-content:center;min-width:58px;min-height:48px;border:1px solid #62303d;border-style:solid;border-radius:9px;padding:5px;color:#b9858d;font-size:10px}.ban img{width:38px;height:38px;object-fit:contain;filter:grayscale(1);opacity:.7}.ban-name{color:#ffabb1;text-decoration:none}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start;margin-top:14px}.picker,.side{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.pickhead{padding:14px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}.pickhead input{flex:1;min-width:130px;background:#0d1423;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px 12px;font:inherit;outline:none}.pickhead input:focus{border-color:var(--blue)}.count{color:var(--muted);white-space:nowrap;font-size:12px}.grid{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px;max-height:min(68vh,760px);overflow:auto}.poke{position:relative;display:flex;align-items:center;gap:7px;text-align:left;background:#1b2740;color:var(--text);border:1px solid #293854;border-radius:10px;padding:7px;cursor:pointer;min-width:0}.poke:hover:not(:disabled){background:#263755;border-color:#6daeff;transform:translateY(-1px)}.poke:disabled{opacity:.33;cursor:not-allowed;filter:grayscale(.7)}.poke img{width:76px;height:76px;object-fit:contain;flex:none}.poke>span{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.poke .nm{font-size:12px;margin-left:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.poke .dex{font-size:10px;color:var(--muted)}.side{padding:15px}.side h3{margin:0 0 10px;font-size:15px}.controls{display:flex;gap:8px;margin-bottom:16px}.controls button{flex:1}.action{background:#253755;border:1px solid #3c5073;color:var(--text);padding:9px 11px;border-radius:9px;font:inherit;cursor:pointer}.action:hover:not(:disabled){background:#30466b}.action.primary{background:#21508a;border-color:#3e75ae}.action:disabled{opacity:.4;cursor:default}.side p{font-size:13px;color:var(--muted);margin:0 0 12px}.next{border-radius:10px;background:#0f1728;padding:11px;margin-bottom:14px;color:var(--muted);font-size:13px}.next strong{display:block;color:var(--text);margin-bottom:2px}.how{border-top:1px solid var(--line);padding-top:13px}.how ol{padding-left:19px;margin:8px 0;color:var(--muted);font-size:13px}.finish{color:var(--green)!important}.error{color:#ff9da4}.foot{color:#7685a3;text-align:center;font-size:11px;margin-top:14px}@media(max-width:800px){.workspace{grid-template-columns:1fr}.side{order:-1}.grid{max-height:380px}}@media(max-width:550px){.wrap{padding:18px 12px 36px}.score{grid-template-columns:1fr}.slots{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}.pickhead{flex-wrap:wrap}.pickhead input{flex-basis:100%}}
@@ -977,6 +905,33 @@ body.pick-side-red #bPicks .slot.active-slot .pick-pulse-overlay{
     width:min(100%,280px)!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:6px!important
   }
   .slot.pick-preview .pick-slot-actions button{width:100%!important;flex:none!important;min-height:42px!important}
+}
+
+/* Conferma del pick fuori dalla casella del Pokémon */
+#aPickActions[hidden],#bPickActions[hidden]{display:none!important}
+.pick-confirm-actions:not([hidden]){
+  box-sizing:border-box;width:100%;margin:10px 0 14px;padding:10px;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;
+  border-radius:12px
+}
+.team[data-side="blue"] .pick-confirm-actions:not([hidden]){border:1px solid #64a9ff88;background:rgba(65,145,255,.09)}
+.team[data-side="red"] .pick-confirm-actions:not([hidden]){border:1px solid #ff5b6c88;background:rgba(255,65,82,.09)}
+.pick-confirm-actions button{
+  box-sizing:border-box;flex:1 1 150px;min-width:0;min-height:44px;height:auto;
+  padding:9px 14px;border-radius:8px;font:900 clamp(12px,1.3vw,15px)/1.2 system-ui,sans-serif;
+  white-space:normal;cursor:pointer
+}
+.pick-confirm-actions .pick-confirm{color:#171b27;background:linear-gradient(135deg,#ffe58b,#f5b94f);border:1px solid #fff0b3;box-shadow:0 0 12px #ffd36e66}
+.pick-confirm-actions .pick-cancel{color:#f3f6ff;background:#26344c;border:1px solid #8a9ab5}
+.slot.pick-preview{min-height:clamp(210px,24vw,280px)!important;padding:12px!important;gap:8px!important}
+.slot.pick-preview>.mon-mark{width:clamp(110px,18vw,170px)!important;height:clamp(110px,18vw,170px)!important;max-width:100%!important}
+.slot.pick-preview>.slot-preview-name{margin:0!important;transform:none!important}
+.slot.pick-preview>.pick-pending-label{margin:0!important;transform:none!important}
+@media(max-width:600px){
+  .pick-confirm-actions:not([hidden]){padding:8px;margin:8px 0 12px;gap:6px}
+  .pick-confirm-actions button{width:100%;flex:1 1 100%;min-height:42px}
+  .slot.pick-preview{min-height:210px!important;padding:10px!important}
+  .slot.pick-preview>.mon-mark{width:clamp(92px,25vw,138px)!important;height:clamp(92px,25vw,138px)!important}
 }
 </style>
 </head>
