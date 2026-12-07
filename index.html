@@ -933,6 +933,28 @@ body.pick-side-red #bPicks .slot.active-slot .pick-pulse-overlay{
   .slot.pick-preview{min-height:210px!important;padding:10px!important}
   .slot.pick-preview>.mon-mark{width:clamp(92px,25vw,138px)!important;height:clamp(92px,25vw,138px)!important}
 }
+
+/* Testo di attesa sempre interamente visibile su mobile */
+@media(max-width:600px){
+  .slot.pick-preview{
+    min-height:250px!important;height:auto!important;padding:10px 8px 14px!important;
+    gap:5px!important;overflow:visible!important
+  }
+  .slot.pick-preview>.mon-mark{
+    flex:0 0 auto!important;width:clamp(88px,22vw,120px)!important;
+    height:clamp(88px,22vw,120px)!important
+  }
+  .slot.pick-preview>.slot-preview-name,
+  .slot.pick-preview>.pick-pending-label{
+    display:block!important;box-sizing:border-box!important;width:100%!important;
+    max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;
+    text-align:center!important;line-height:1.25!important
+  }
+  .slot-preview-name+.pick-pending-label::before{
+    width:82%!important;height:1px!important;margin:5px auto 5px!important
+  }
+  .slot.pick-preview>.pick-pending-label{padding:0 2px!important;margin:0 0 2px!important;font-size:clamp(10px,2.8vw,12px)!important}
+}
 </style>
 </head>
 <body><main class="wrap">
